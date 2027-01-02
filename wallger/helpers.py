@@ -3,8 +3,8 @@ Helper functions
 """
 
 import json
-import os
 import shutil
+import subprocess
 import sys
 
 import requests
@@ -27,15 +27,14 @@ def get_config_file() -> dict:
 
 def set_image(path, tool) -> None:
     tool = tool.lower()
+    commands = {
+        "feh": ["feh", "--bg-fill", path],
+        "gnome": ["gsettings", "set", "org.gnome.desktop.background", "picture-uri", f"file://{path}"],
+        "mate": ["gsettings", "set", "org.mate.background", "picture-filename", path],
+    }
 
-    if tool == "feh":
-        os.system(f"feh --bg-fill {path}")
-    elif tool == "gnome":
-        os.system(
-            f"gsettings set org.gnome.desktop.background picture-uri 'file://{path}'"
-        )
-    elif tool == "mate":
-        os.system("gsettings set org.mate.background picture-filename 'file://{path}'")
+    if tool in commands:
+        subprocess.run(commands[tool], check=False)
     elif tool == "kde":
         colorized_print("KDE is not supported yet! But it will be soon :)")
     else:

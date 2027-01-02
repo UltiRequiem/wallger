@@ -18,9 +18,7 @@ def get_image_link(json_url: str) -> str:
 
 
 def wall_run(config) -> None:
-    url = get_image_link(
-        construct_url(config["topic"], config["resolution"][0], config["resolution"][1])
-    )
+    url = get_image_link(construct_url(config["topic"], config["resolution"][0], config["resolution"][1]))
 
     image_path = config["path"] + "/" + url.split("/")[len(url.split("/")) - 1]
 

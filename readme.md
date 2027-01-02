@@ -1,7 +1,5 @@
 # Wallger: The Wallpaper Changer
 
-[![PyPi Version](https://img.shields.io/pypi/v/wallger)](https://pypi.org/project/wallger)
-
 https://user-images.githubusercontent.com/71897736/129631224-d4f00320-265c-4514-9086-a01b26cfdfd2.mp4
 
 ## Install
@@ -15,11 +13,8 @@ pip install wallger
 From [GitHub](https://github.com/UltiRequiem/wallger)
 
 ```bash
-pip install git+https:/github.com/UltiRequiem/wallger
+pip install git+https://github.com/UltiRequiem/wallger
 ```
-
-You may need to install this with administrative permissions, depending on your
-configuration.
 
 ## Example Config
 
@@ -42,7 +37,7 @@ configuration.
 
 - Provider: The wallpaper provider
 
-  > Currently, only "Wallhaven" or "Unsplash"
+  > Currently, only "wallhaven"
 
 - Path: Where to save the images
 
@@ -58,8 +53,8 @@ configuration.
 
 - NSFW: Not safe for work
 
-**There are not default values, config is required!**
+**There are no default values, so the config file is required.**
 
 ### License
 
-Wallger is licensed under the [MIT License](./license).
+Wallger is licensed under the [MIT License](https://github.com/UltiRequiem/wallger/blob/master/license).
