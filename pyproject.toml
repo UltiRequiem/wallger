@@ -1,27 +1,39 @@
-[tool.poetry]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
 name = "wallger"
 version = "1.2.1"
-description = "Wallpaper changer for Linux, get images from Wallhaven, Unsplash and others!"
-authors = ["Eliaz Bobadilla <eliaz.bobadilladev@gmail.com>"]
-license = "MIT"
+description = "Wallpaper changer for Linux using images from Wallhaven."
 readme = "readme.md"
-homepage = "https://github.com/UltiRequiem/wallger"
-repository = "https://github.com/UltiRequiem/wallger"
+license = "MIT"
+license-files = ["license"]
+authors = [{ name = "Eliaz Bobadilla", email = "eliaz.bobadilladev@gmail.com" }]
+requires-python = ">=3.10,<4.0"
 keywords = ["commands", "wallpapers", "utilities", "cli"]
-include = ["license"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python :: 3",
+]
+dependencies = ["requests>=2.33.0", "colores>=0.1.2"]
 
-[tool.poetry.dependencies]
-python = ">=3.10,<4.0"
-requests = "^2.33.0"
-colores = "^0.1.2"
+[project.urls]
+Homepage = "https://github.com/UltiRequiem/wallger"
+Repository = "https://github.com/UltiRequiem/wallger"
+Issues = "https://github.com/UltiRequiem/wallger/issues"
 
-[tool.poetry.group.dev.dependencies]
-black = { version = ">=26.10.1", python = ">=3.10" }
-pylint = { version = ">=4.0.9", python = ">=3.10" }
+[project.scripts]
+wallger = "wallger:main"
 
-[tool.poetry.scripts]
-wallger = 'wallger:main'
+[dependency-groups]
+dev = ["ruff>=0.17.8"]
 
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+[tool.hatch.build.targets.wheel]
+packages = ["wallger"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
